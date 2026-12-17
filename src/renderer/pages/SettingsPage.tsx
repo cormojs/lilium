@@ -3,6 +3,7 @@ import { App, Button, Flex, InputNumber, Switch, Typography } from 'antd';
 import { useState } from 'react';
 import styled from 'styled-components';
 import type { AppSettings } from '../../shared/types.ts';
+import { CompactBodyText } from '../components/CompactBodyText.tsx';
 import { DEFAULT_SETTINGS, useSettings } from '../hooks/useSettings.ts';
 
 const { Title, Text } = Typography;
@@ -11,14 +12,10 @@ interface SettingsPageProps {
   onBack: () => void;
 }
 
-type NumericSettingKey = Exclude<
-  keyof AppSettings,
-  'disableCompactDisplay' | 'mastodonLikeExpandedDisplay' | 'disableAutoScrollWhenExpanded'
->;
-type BooleanSettingKey = Extract<
-  keyof AppSettings,
-  'disableCompactDisplay' | 'mastodonLikeExpandedDisplay' | 'disableAutoScrollWhenExpanded'
->;
+type BooleanSettingKey = {
+  [K in keyof AppSettings]: AppSettings[K] extends boolean ? K : never;
+}[keyof AppSettings];
+type NumericSettingKey = Exclude<keyof AppSettings, BooleanSettingKey>;
 
 const PageContainer = styled.div`
   height: 100vh;
@@ -177,6 +174,19 @@ export function SettingsPage({ onBack }: SettingsPageProps): React.JSX.Element {
         </SettingRow>
 
         <SettingRow>
+          <Text strong>縮小表示で長い文章を折り返す</Text>
+          <br />
+          <Switch
+            aria-label="縮小表示で長い文章を折り返す"
+            checked={draft.wrapCompactText}
+            onChange={(checked) => {
+              updateBoolean('wrapCompactText', checked);
+            }}
+            style={{ marginTop: 8 }}
+          />
+        </SettingRow>
+
+        <SettingRow>
           <Text strong>常時拡大表示（縮小表示を使用しない）</Text>
           <br />
           <Switch
@@ -266,9 +276,9 @@ export function SettingsPage({ onBack }: SettingsPageProps): React.JSX.Element {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: '28px 100px 1fr',
+                gridTemplateColumns: '28px 100px minmax(0, 1fr)',
                 alignItems: 'center',
-                height: Math.max(draft.compactFontSize + 10, 20),
+                minHeight: Math.max(draft.compactFontSize + 10, 20),
               }}
             >
               <div
@@ -302,11 +312,11 @@ export function SettingsPage({ onBack }: SettingsPageProps): React.JSX.Element {
                   display: 'flex',
                   alignItems: 'center',
                   padding: '0 6px',
-                  fontSize: draft.compactFontSize,
-                  lineHeight: 1.1,
                 }}
               >
-                縮小表示プレビュー
+                <CompactBodyText $fontSize={draft.compactFontSize} $wrap={draft.wrapCompactText}>
+                  縮小表示プレビュー ↵ 長い文章が表示幅を超えると、設定に応じて折り返します。
+                </CompactBodyText>
               </div>
             </div>
           </div>
