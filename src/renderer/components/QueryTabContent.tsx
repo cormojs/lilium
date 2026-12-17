@@ -30,6 +30,10 @@ export function QueryTabContent({
   onOpenHashtagTimeline,
   onOpenReplyTree,
 }: QueryTabContentProps): React.JSX.Element {
+  const [editorOpen, setEditorOpen] = useState(true);
+  const toggleEditor = useCallback(() => {
+    setEditorOpen((open) => !open);
+  }, []);
   const [draft, setDraft] = useState(tab.query);
   const [inputError, setInputError] = useState<string | null>(null);
   const [expandedPostId, setExpandedPostId] = useState<string | null>(null);
@@ -117,32 +121,42 @@ export function QueryTabContent({
   return (
     <Flex vertical style={{ flex: 1, minHeight: 0 }}>
       <Flex vertical gap={8} style={{ padding: 8 }}>
-        <Input.TextArea
-          aria-label="検索クエリ"
-          value={draft}
-          onChange={(event) => {
-            setDraft(event.target.value);
-          }}
-          autoSize={{ minRows: 2, maxRows: 6 }}
-          maxLength={10000}
-        />
-        <Flex gap={8}>
-          <Button
-            type="primary"
-            onClick={() => {
-              void apply();
-            }}
-            disabled={!available}
-          >
-            検索・保存
+        <Flex align="center" justify="space-between">
+          <Button type="text" aria-expanded={editorOpen} onClick={toggleEditor}>
+            {editorOpen ? 'クエリを閉じる' : 'クエリを編集'}
+            {draft !== tab.query && '（未保存）'}
           </Button>
           <Button onClick={timeline.refresh} disabled={!compiled.query} loading={timeline.loading}>
             再取得
           </Button>
         </Flex>
-        <Typography.Text type="secondary">
-          選択アカウントのタイムラインを検索します。過去の投稿は「さらに取得」で読み込みます。
-        </Typography.Text>
+        {editorOpen && (
+          <Flex vertical gap={8}>
+            <Input.TextArea
+              aria-label="検索クエリ"
+              value={draft}
+              onChange={(event) => {
+                setDraft(event.target.value);
+              }}
+              autoSize={{ minRows: 2, maxRows: 6 }}
+              maxLength={10000}
+            />
+            <Flex align="center" gap={8}>
+              <Button
+                type="primary"
+                onClick={() => {
+                  void apply();
+                }}
+                disabled={!available}
+              >
+                検索・保存
+              </Button>
+              <Typography.Text type="secondary">
+                選択アカウントのタイムラインを検索します。過去の投稿は「さらに取得」で読み込みます。
+              </Typography.Text>
+            </Flex>
+          </Flex>
+        )}
         {inputError || compiled.error ? (
           <Alert type="error" title={inputError ?? compiled.error} />
         ) : null}
