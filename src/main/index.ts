@@ -80,6 +80,7 @@ function createWindow(): void {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      devTools: false,
     },
   });
 
@@ -107,12 +108,6 @@ function createWindow(): void {
     event.preventDefault();
     if (isHttpUrl(url)) {
       void shell.openExternal(url);
-    }
-  });
-  mainWindow.webContents.on('before-input-event', (event, input) => {
-    if (input.type === 'keyDown' && input.key === 'F12') {
-      event.preventDefault();
-      mainWindow.webContents.toggleDevTools();
     }
   });
 
