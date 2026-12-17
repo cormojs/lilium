@@ -452,6 +452,7 @@ export interface AppSettings {
   postFontSize: number;
   uiFontSize: number;
   compactFontSize: number;
+  wrapCompactText: boolean;
   disableCompactDisplay: boolean;
   mastodonLikeExpandedDisplay: boolean;
   disableAutoScrollWhenExpanded: boolean;
