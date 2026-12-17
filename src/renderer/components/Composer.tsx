@@ -197,7 +197,10 @@ const ActionRow = styled.div`
   flex-shrink: 0;
 `;
 
-const visibilityOptions: { value: PostVisibility; label: string }[] = [
+type VisibilityChoice = PostVisibility | 'web';
+
+const visibilityOptions: { value: VisibilityChoice; label: string }[] = [
+  { value: 'web', label: 'Web設定に従う' },
   { value: 'public', label: '公開' },
   { value: 'unlisted', label: '未収載' },
   { value: 'private', label: 'フォロワー限定' },
@@ -290,7 +293,7 @@ export function Composer({
   const [text, setText] = useState('');
   const [useContentWarning, setUseContentWarning] = useState(false);
   const [spoilerText, setSpoilerText] = useState('');
-  const [visibility, setVisibility] = useState<PostVisibility>('public');
+  const [visibility, setVisibility] = useState<VisibilityChoice>('public');
   const [submitting, setSubmitting] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
   const [uploadingCount, setUploadingCount] = useState(0);
@@ -491,7 +494,7 @@ export function Composer({
         username: selectedAccount.username,
         status: statusText,
         spoilerText: useContentWarning ? spoilerText.trim() : undefined,
-        visibility,
+        visibility: visibility === 'web' ? undefined : visibility,
         inReplyToId: statusDraft?.type === 'reply' ? statusDraft.postId : undefined,
         quotedStatusId: statusDraft?.type === 'quote' ? statusDraft.postId : undefined,
         mediaIds: mediaAttachments.map((media) => media.id),

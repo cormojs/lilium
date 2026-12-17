@@ -141,7 +141,7 @@ export interface StatusCreateParams {
   serverUrl: string;
   status: string;
   spoilerText?: string;
-  visibility: PostVisibility;
+  visibility: PostVisibility | undefined;
   inReplyToId?: string;
   quotedStatusId?: string;
   mediaIds?: string[];
