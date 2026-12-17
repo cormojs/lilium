@@ -14,7 +14,7 @@ export async function createStatus(
   accessToken: string,
   status: string,
   spoilerText: string | undefined,
-  visibility: PostVisibility,
+  visibility: PostVisibility | undefined,
   inReplyToId?: string,
   quotedStatusId?: string,
   mediaIds?: string[],
