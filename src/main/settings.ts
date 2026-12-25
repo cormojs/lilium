@@ -1,20 +1,9 @@
 import path from 'node:path';
 import { app } from 'electron';
 import { z } from 'zod';
+import { DEFAULT_SETTINGS } from '../shared/settings.ts';
 import type { AppSettings } from '../shared/types.ts';
 import { readJsonFile, writeJsonFile } from './jsonStorage.ts';
-
-export const DEFAULT_SETTINGS: AppSettings = {
-  avatarSize: 48,
-  boostAvatarSize: 25,
-  postFontSize: 14,
-  uiFontSize: 14,
-  compactFontSize: 12,
-  wrapCompactText: false,
-  disableCompactDisplay: false,
-  mastodonLikeExpandedDisplay: false,
-  disableAutoScrollWhenExpanded: false,
-};
 
 function getSettingsFilePath(): string {
   return path.join(app.getPath('userData'), 'settings.json');
@@ -27,6 +16,7 @@ const partialAppSettingsSchema: z.ZodType<Partial<AppSettings>> = z
     postFontSize: z.number(),
     uiFontSize: z.number(),
     compactFontSize: z.number(),
+    compactTextLimit: z.int().positive().catch(DEFAULT_SETTINGS.compactTextLimit),
     wrapCompactText: z.boolean(),
     disableCompactDisplay: z.boolean(),
     mastodonLikeExpandedDisplay: z.boolean(),

@@ -125,7 +125,10 @@ export const CompactPostItem = memo(function CompactPostItem({
   const rowHeight = Math.max(compactFontSize + 10, 20);
   const hasSpoiler = post.spoilerText.trim().length > 0;
   const content = hasSpoiler ? escapeHtml(post.spoilerText) : post.content;
-  const bodyHtml = formatCompactContent(replaceCustomEmojis(content, post.emojis));
+  const bodyHtml = formatCompactContent(
+    replaceCustomEmojis(content, post.emojis),
+    settings.compactTextLimit,
+  );
   const hasMedia = post.mediaAttachments.length > 0;
   const hasQuote = post.quote !== undefined;
   const hasPoll = post.poll !== undefined;

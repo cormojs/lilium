@@ -13,3 +13,21 @@ test('カスタム絵文字とエスケープ済みの文字を保持し、通�
     ),
   ).toBe('&lt;br&gt;<img class="custom-emoji" alt=":ok:" />');
 });
+
+test('既定では2000文字まで表示し、超えた場合だけ省略記号を付ける', () => {
+  const body = 'あ'.repeat(2000);
+  expect(formatCompactContent(body)).toBe(body);
+  expect(formatCompactContent(`<p>${body}い</p>`)).toBe(`${body}…`);
+});
+
+test('指定文字数で改行と文字参照を各1文字として数え、絵文字を分割しない', () => {
+  expect(formatCompactContent('<p>&amp;<br>👩‍💻続き</p>', 3)).toBe('&amp; ↵ 👩‍💻…');
+  expect(formatCompactContent('&lt;👩‍💻', 2)).toBe('&lt;👩‍💻');
+});
+
+test('カスタム絵文字は1文字として数え、タグを途中で切らない', () => {
+  const emoji = '<img class="custom-emoji" alt=":ok:" />';
+  expect(formatCompactContent(`A${emoji}B`, 1)).toBe('A…');
+  expect(formatCompactContent(`A${emoji}B`, 2)).toBe(`A${emoji}…`);
+  expect(formatCompactContent(`A${emoji}B`, 3)).toBe(`A${emoji}B`);
+});
