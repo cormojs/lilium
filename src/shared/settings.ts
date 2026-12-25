@@ -6,7 +6,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   postFontSize: 14,
   uiFontSize: 14,
   compactFontSize: 12,
-  compactTextLimit: 2000,
+  compactTextLimit: 1500,
   wrapCompactText: false,
   disableCompactDisplay: false,
   mastodonLikeExpandedDisplay: false,

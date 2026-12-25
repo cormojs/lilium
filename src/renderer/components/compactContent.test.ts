@@ -14,8 +14,8 @@ test('カスタム絵文字とエスケープ済みの文字を保持し、通�
   ).toBe('&lt;br&gt;<img class="custom-emoji" alt=":ok:" />');
 });
 
-test('既定では2000文字まで表示し、超えた場合だけ省略記号を付ける', () => {
-  const body = 'あ'.repeat(2000);
+test('既定では1500文字まで表示し、超えた場合だけ省略記号を付ける', () => {
+  const body = 'あ'.repeat(1500);
   expect(formatCompactContent(body)).toBe(body);
   expect(formatCompactContent(`<p>${body}い</p>`)).toBe(`${body}…`);
 });
