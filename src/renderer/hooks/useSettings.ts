@@ -1,17 +1,8 @@
 import { createContext, useContext } from 'react';
+import { DEFAULT_SETTINGS } from '../../shared/settings.ts';
 import type { AppSettings } from '../../shared/types.ts';
 
-export const DEFAULT_SETTINGS: AppSettings = {
-  avatarSize: 48,
-  boostAvatarSize: 25,
-  postFontSize: 14,
-  uiFontSize: 14,
-  compactFontSize: 12,
-  wrapCompactText: false,
-  disableCompactDisplay: false,
-  mastodonLikeExpandedDisplay: false,
-  disableAutoScrollWhenExpanded: false,
-};
+export { DEFAULT_SETTINGS };
 
 export interface SettingsContextValue {
   settings: AppSettings;

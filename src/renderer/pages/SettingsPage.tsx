@@ -3,6 +3,7 @@ import { App, Button, Flex, InputNumber, Switch, Typography } from 'antd';
 import { useState } from 'react';
 import styled from 'styled-components';
 import type { AppSettings } from '../../shared/types.ts';
+import { formatCompactContent } from '../components/compactContent.ts';
 import { CompactBodyText } from '../components/CompactBodyText.tsx';
 import { DEFAULT_SETTINGS, useSettings } from '../hooks/useSettings.ts';
 
@@ -174,6 +175,22 @@ export function SettingsPage({ onBack }: SettingsPageProps): React.JSX.Element {
         </SettingRow>
 
         <SettingRow>
+          <Text strong>縮小表示の最大文字数</Text>
+          <br />
+          <InputNumber
+            aria-label="縮小表示の最大文字数"
+            min={1}
+            max={Number.MAX_SAFE_INTEGER}
+            precision={0}
+            value={draft.compactTextLimit}
+            onChange={(v) => {
+              updateNumber('compactTextLimit', v);
+            }}
+            style={{ marginTop: 8 }}
+          />
+        </SettingRow>
+
+        <SettingRow>
           <Text strong>縮小表示で長い文章を折り返す</Text>
           <br />
           <Switch
@@ -315,7 +332,10 @@ export function SettingsPage({ onBack }: SettingsPageProps): React.JSX.Element {
                 }}
               >
                 <CompactBodyText $fontSize={draft.compactFontSize} $wrap={draft.wrapCompactText}>
-                  縮小表示プレビュー ↵ 長い文章が表示幅を超えると、設定に応じて折り返します。
+                  {formatCompactContent(
+                    '縮小表示プレビュー<br>長い文章が表示幅を超えると、設定に応じて折り返します。',
+                    draft.compactTextLimit,
+                  )}
                 </CompactBodyText>
               </div>
             </div>
