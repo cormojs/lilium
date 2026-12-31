@@ -48,6 +48,7 @@ import {
   followAccount,
   unfollowAccount,
 } from './timeline.ts';
+import { preventWindowCloseShortcut } from './windowShortcuts.ts';
 import { createMainWindowOptions, restoreMaximizeState, saveWindowState } from './windowState.ts';
 
 function isHttpUrl(url: string): boolean {
@@ -89,6 +90,7 @@ function createWindow(): void {
   });
 
   restoreMaximizeState(mainWindow);
+  mainWindow.webContents.on('before-input-event', preventWindowCloseShortcut);
   mainWindow.on('close', () => {
     saveWindowState(mainWindow);
   });
